@@ -7,11 +7,23 @@ function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'
 function redirect(string $url): void { header("Location: $url"); exit; }
 function rupiah($n): string { return 'Rp ' . number_format((float)$n, 0, ',', '.'); }
 
-function flash(string $type, string $msg): void { $_SESSION['flash'] = ['type' => $type, 'msg' => $msg]; }
+function flash(string $type, string $msg): void {
+    $_SESSION['flash'] = ['type' => $type, 'msg' => $msg];
+    if (getenv('VERCEL')) {
+        setcookie('gl_flash', base64_encode(json_encode(['type' => $type, 'msg' => $msg])), [
+            'expires' => time() + 60, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax',
+        ]);
+    }
+}
 function flash_show(): void {
-    if (!empty($_SESSION['flash'])) {
-        $f = $_SESSION['flash']; unset($_SESSION['flash']);
-        echo '<div class="alert ' . e($f['type']) . '">' . e($f['msg']) . '</div>';
+    $f = $_SESSION['flash'] ?? null;
+    unset($_SESSION['flash']);
+    if (!$f && !empty($_COOKIE['gl_flash'])) {
+        $f = json_decode((string)base64_decode($_COOKIE['gl_flash']), true);
+        setcookie('gl_flash', '', ['expires' => time() - 3600, 'path' => '/']);
+    }
+    if (!empty($f) && is_array($f)) {
+        echo '<div class="alert ' . e($f['type'] ?? 'ok') . '">' . e($f['msg'] ?? '') . '</div>';
     }
 }
 

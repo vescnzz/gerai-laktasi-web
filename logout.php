@@ -7,5 +7,6 @@ if (ini_get('session.use_cookies')) {
     setcookie(session_name(), '', time() - 42000, $c['path'], $c['domain'], $c['secure'], $c['httponly']);
 }
 session_destroy();
+clear_auth_cookie();
 header('Location: ' . app_url() . '/login.php');
 exit;

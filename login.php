@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (login_benar($cfg, $user, $pass)) {
         session_regenerate_id(true);
         $_SESSION['admin'] = $user;
+        set_auth_cookie($user);
         redirect('index.php');
     }
     usleep(400000); // perlambat tebak-tebakan password
