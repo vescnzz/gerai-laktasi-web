@@ -1,9 +1,11 @@
 #!/bin/sh
 set -e
 
-PORT="${PORT:-80}"
-sed -i "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
-sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
+PORT="${PORT:-7860}"
+if [ "$PORT" != "7860" ]; then
+    sed -i "s/Listen 7860/Listen ${PORT}/g" /etc/apache2/ports.conf
+    sed -i "s/<VirtualHost \*:7860>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
+fi
 
 if [ -n "$DATABASE_URL" ]; then
     echo "Checking PostgreSQL database..."

@@ -1,3 +1,13 @@
+---
+title: Gerai Laktasi
+emoji: 🍼
+colorFrom: pink
+colorTo: purple
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Gerai Laktasi: Aplikasi Web Pemesanan Produk
 
 Tugas Fase 4 Basis Data, Kelompok 6, Paralel 2, IPB.
