@@ -1,12 +1,20 @@
 {
-  "functions": {
-    "api/index.php": {
-      "runtime": "vercel-php@0.7.3",
-      "includeFiles": "{*.php,config/**,database/**,forwarder/**,includes/**,klaim/**,laporan/**,layout/**,pelanggan/**,pengadaan/**,pengiriman/**,pesanan/**,produk/**,retur/**,supplier/**}"
+  "version": 2,
+  "builds": [
+    {
+      "src": "assets/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "api/index.php",
+      "use": "vercel-php@0.7.3",
+      "config": {
+        "includeFiles": "{*.php,config/**,database/**,forwarder/**,includes/**,klaim/**,laporan/**,layout/**,pelanggan/**,pengadaan/**,pengiriman/**,pesanan/**,produk/**,retur/**,supplier/**}"
+      }
     }
-  },
-  "rewrites": [
-    { "source": "/assets/(.*)", "destination": "/assets/$1" },
-    { "source": "/(.*)", "destination": "/api/index.php" }
+  ],
+  "routes": [
+    { "src": "/assets/(.*)", "dest": "/assets/$1" },
+    { "src": "/(.*)", "dest": "/api/index.php" }
   ]
 }
