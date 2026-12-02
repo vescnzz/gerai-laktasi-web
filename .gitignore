@@ -1,0 +1,4 @@
+# Password database JANGAN ikut ke GitHub. Tiap orang punya config.php sendiri.
+config/config.php
+# Foto hasil upload tidak ikut ke GitHub
+uploads/produk/*
