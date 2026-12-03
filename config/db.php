@@ -14,6 +14,7 @@ try {
         $cfg['user'], $cfg['pass'],
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
     );
+        $pdo->exec("SET TIME ZONE 'Asia/Jakarta'");
     // Inisialisasi skema & data awal otomatis bila database cloud masih kosong
     if (getenv('DATABASE_URL') && !$pdo->query("SELECT to_regclass('public.pelanggan')")->fetchColumn()) {
         $pdo->exec((string)file_get_contents(__DIR__ . '/../database/tabel.sql'));
